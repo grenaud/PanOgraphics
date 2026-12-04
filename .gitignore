@@ -1,0 +1,14 @@
+build/
+PanOgraphics.jar
+*~
+*.swp
+# large databases downloaded from vgan (see README)
+tmfiles/
+circular_tmfiles/
+publication_tmfiles/
+euka_dir/
+*.tar.gz
+# local links and session settings
+DemeOgraphics
+launch.sh
+settings.json
