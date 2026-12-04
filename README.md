@@ -11,6 +11,10 @@ gold thread; select a clade and its alleles light up in cyan. A circular graph i
 one as a strip. Aligned reads (GAM, GAF, BAM, SAM) can be shown underneath, IGV-style, with a ranking of the genomes
 that fit them best. PanOgraphics only reads graphs; what it shows can be exported as PNG (at any DPI) or vector PDF.
 
+![The strand view: one clade of 78 human mitogenomes selected (cyan), one genome followed as a gold thread](docs/screenshots/strip_clade.png)
+*The strand view of the 78-genome sample graph. The J2a1a1 clade is selected (cyan) and J2a1a1a1 is followed as a
+gold thread; the rows at the bottom mark where each selected genome leaves the backbone.*
+
 ## Getting started
 
 You need Java 17 or newer. Build the jar with `./build.sh` (only a JDK, no Maven or Gradle), then:
@@ -50,11 +54,19 @@ so that reads can map across it). A circular graph opens as the wheel; a linear 
 graph (cut at rCRS position 1), opens as the strip, and the Wheel button is off. The ring at the top left is always
 round.
 
+![A circular graph shown as a wheel](docs/screenshots/wheel.png)
+*TrailMix's circular graph as a wheel, with HV4b followed: its differences from the backbone are labeled around the
+rim, and the spot under the needle is listed in the middle.*
+
 **Separate pieces.** Some graphs hold unrelated pangenomes side by side; euka's database has one connected piece per
 taxon (335 of them, 5,846 genomes). PanOgraphics finds the pieces (genomes that share no node, directly or through
 other genomes), names them from a euka-style `.clade` file next to the graph when there is one (otherwise after their
 first genome), and shows one at a time, each along its own backbone. Pick the piece in the toolbar, or with
 `--piece NAME` on the command line.
+
+![euka's ant piece with ant reads](docs/screenshots/euka_pieces.png)
+*euka's database: the Formicidae piece (28 ant mitogenomes), opened on its own because the loaded ant reads lie on
+it. The Reads tab ranks* Formica selysi *first.*
 
 **Go to** accepts a position (`16519`, `315.1`), a range (`16024-16383`), a gene (`ND5`, `12S`, `D-loop`), a
 haplotype or a clade name. **N** / **P** jump to the next / previous difference of the followed haplotype; **F**
@@ -86,6 +98,18 @@ the way a genome browser such as IGV does, and says which genomes fit them:
 - **Wheel**: a coverage ring around the outside.
 - Reads are placed again when another piece or backbone is shown. A read crossing the origin of a circular genome
   is drawn at both ends of the strip.
+
+![Clicking a read](docs/screenshots/reads_click_a_read.png)
+*Reads simulated from HV4b on TrailMix's circular graph. The clicked read (gold outline) fits 108 of the 126 genomes,
+which are now selected; HV4b, the best fit overall, is the gold thread. Strand counters show how many reads take
+each allele.*
+
+![All reads and the leaderboard](docs/screenshots/reads_whole_genome.png)
+*The whole genome with its coverage hill and pileup. The Reads tab puts HV4b first, with 6 disagreeing read-sites
+against 45 for the runner-up.*
+
+![Reads on the wheel](docs/screenshots/reads_wheel.png)
+*On the wheel, coverage is drawn as a ring around the outside.*
 
 `examples/reads/` holds vgan's HV4b test reads (2,326 reads, simulated from HV4b) aligned with `vg giraffe` to the
 circular TrailMix graph (`HV4b.gam`, `HV4b.gaf.gz`) and surjected onto HV4b (`HV4b.bam`), and vgan's ant reads
