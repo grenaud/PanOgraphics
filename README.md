@@ -1,5 +1,9 @@
 # PanOgraphics
 
+[![GitHub release](https://img.shields.io/github/v/release/grenaud/PanOgraphics)](https://github.com/grenaud/PanOgraphics/releases/latest)
+[![install with bioconda](https://img.shields.io/conda/vn/bioconda/panographics.svg?label=bioconda&color=brightgreen)](https://bioconda.github.io/recipes/panographics/README.html)
+[![Ubuntu PPA](https://img.shields.io/badge/Ubuntu%20PPA-grenaud%2Fpanographics-E95420.svg?logo=ubuntu&logoColor=white)](https://launchpad.net/~grenaud/+archive/ubuntu/panographics)
+
 **A gooey viewer for pangenome graphs** — the sister of
 [DemeOgraphics](https://github.com/grenaud/DemeOgraphics).
 
@@ -14,6 +18,36 @@ that fit them best. PanOgraphics only reads graphs; what it shows can be exporte
 ![The strand view: one clade of 78 human mitogenomes selected (cyan), one genome followed as a gold thread](docs/screenshots/strip_clade.png)
 *The strand view of the 78-genome sample graph. The J2a1a1 clade is selected (cyan) and J2a1a1a1 is followed as a
 gold thread; the rows at the bottom mark where each selected genome leaves the backbone.*
+
+## Installation
+
+### Bioconda
+
+With [Bioconda](https://bioconda.github.io/) set up (the package runs wherever Java 17 or newer does):
+
+    conda install -c bioconda panographics
+
+### Ubuntu PPA
+
+On Ubuntu 24.04 LTS (noble) and 26.04 (resolute), install panographics from the author's
+[Launchpad PPA](https://launchpad.net/~grenaud/+archive/ubuntu/panographics):
+
+    sudo add-apt-repository ppa:grenaud/panographics
+    sudo apt update
+    sudo apt install panographics
+
+Both packages install the `panographics` command, which runs `java -jar` on the packaged jar and takes the same
+arguments as `java -jar PanOgraphics.jar` below. Extra Java options, e.g. more memory for euka's database, go in
+`PANOGRAPHICS_JAVA_OPTS` (`PANOGRAPHICS_JAVA_OPTS=-Xmx6g panographics euka_dir/euka_db.giraffe.gbz`).
+
+### Jar from the Releases page
+
+With Java 17 or newer installed, download `PanOgraphics.jar` from the
+[latest release](https://github.com/grenaud/PanOgraphics/releases/latest) and run it with `java -jar PanOgraphics.jar`.
+
+### From source
+
+See below: `./build.sh` needs only a JDK.
 
 ## Getting started
 
@@ -227,3 +261,59 @@ java -Djava.awt.headless=true -cp build/classes:/tmp/pano-tests/cls panographics
   strand view still hits the right strand after it is slid along.
 - `ExportSelfTest`: the PDF's structure, its pixels against Java2D's own drawing (rasterized with poppler's
   `pdftoppm` when installed), and the DPI recorded in a PNG.
+
+## How to cite
+
+PanOgraphics has no publication yet. <!-- TODO: add the PanOgraphics paper or preprint (and a DOI badge) once there is one. -->
+Until then, please cite this repository (https://github.com/grenaud/PanOgraphics).
+
+If you view vgan's databases with it, please also cite the tool whose database you use:
+
+| Database | Please cite |
+|---|---|
+| HaploCart (`tmfiles/`) | Rubin JD, Vogel NA, Gopalakrishnan S, Sackett PW, Renaud G. *PLOS Computational Biology* 2023;19(6):e1011148. [doi:10.1371/journal.pcbi.1011148](https://doi.org/10.1371/journal.pcbi.1011148) |
+| euka (`euka_dir/`) | Vogel NA, Rubin JD, Swartz M, Vlieghe J, Sackett PW, Pedersen AG, Pedersen MW, Renaud G. *Methods in Ecology and Evolution* 2023;14(11):2717–2727. [doi:10.1111/2041-210X.14214](https://doi.org/10.1111/2041-210X.14214) |
+| TrailMix (`circular_tmfiles/`) | Boucher J, Vogel NA, Slon V, Sackett PW, Zavala EI, Renaud G. *bioRxiv* 2026 (preprint). [doi:10.64898/2026.11.21.768339](https://doi.org/10.64898/2026.11.21.768339) |
+
+BibTeX:
+
+```bibtex
+@article{Rubin2023HaploCart,
+  author    = {Rubin, Joshua Daniel and Vogel, Nicola Alexandra and Gopalakrishnan, Shyam and Sackett, Peter Wad and Renaud, Gabriel},
+  title     = {{{HaploCart}: Human {mtDNA} haplogroup classification using a pangenomic reference graph}},
+  journal   = {PLOS Computational Biology},
+  year      = {2023},
+  volume    = {19},
+  number    = {6},
+  pages     = {e1011148},
+  publisher = {Public Library of Science},
+  doi       = {10.1371/journal.pcbi.1011148},
+  url       = {https://doi.org/10.1371/journal.pcbi.1011148}
+}
+
+@article{Vogel2023euka,
+  author    = {Vogel, Nicola Alexandra and Rubin, Joshua Daniel and Swartz, Mikkel and Vlieghe, Juliette and Sackett, Peter Wad and Pedersen, Anders Gorm and Pedersen, Mikkel Winther and Renaud, Gabriel},
+  title     = {{{euka}: Robust tetrapodic and arthropodic taxa detection from modern and ancient environmental {DNA} using pangenomic reference graphs}},
+  journal   = {Methods in Ecology and Evolution},
+  year      = {2023},
+  volume    = {14},
+  number    = {11},
+  pages     = {2717--2727},
+  publisher = {Wiley},
+  doi       = {10.1111/2041-210X.14214},
+  url       = {https://doi.org/10.1111/2041-210X.14214}
+}
+
+@article{Boucher2026TrailMix,
+  author    = {Boucher, Jolan and Vogel, Nicola Alexandra and Slon, Viviane and Sackett, Peter Wad and Zavala, Elena Irene and Renaud, Gabriel},
+  title     = {{{TrailMix}: Mixture Proportion and Placement Estimation of Ancient Hominin {mtDNA} Samples using a Pangenomic Reference}},
+  journal   = {bioRxiv},
+  year      = {2026},
+  doi       = {10.64898/2026.11.21.768339},
+  url       = {https://doi.org/10.64898/2026.11.21.768339}
+}
+```
+
+## License
+
+TODO: PanOgraphics has no LICENSE file yet. <!-- TODO-user-decides: add a LICENSE file, a License badge and this paragraph. -->
