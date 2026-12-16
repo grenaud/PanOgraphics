@@ -3,6 +3,7 @@
 [![GitHub release](https://img.shields.io/github/v/release/grenaud/PanOgraphics)](https://github.com/grenaud/PanOgraphics/releases/latest)
 [![install with bioconda](https://img.shields.io/conda/vn/bioconda/panographics.svg?label=bioconda&color=brightgreen)](https://bioconda.github.io/recipes/panographics/README.html)
 [![Ubuntu PPA](https://img.shields.io/badge/Ubuntu%20PPA-grenaud%2Fpanographics-E95420.svg?logo=ubuntu&logoColor=white)](https://launchpad.net/~grenaud/+archive/ubuntu/panographics)
+[![License](https://img.shields.io/github/license/grenaud/PanOgraphics)](LICENSE)
 
 **A gooey viewer for pangenome graphs** — the sister of
 [DemeOgraphics](https://github.com/grenaud/DemeOgraphics).
@@ -316,4 +317,4 @@ BibTeX:
 
 ## License
 
-TODO: PanOgraphics has no LICENSE file yet. <!-- TODO-user-decides: add a LICENSE file, a License badge and this paragraph. -->
+MIT. See [LICENSE](LICENSE).
