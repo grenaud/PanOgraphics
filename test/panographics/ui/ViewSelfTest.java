@@ -68,7 +68,7 @@ public final class ViewSelfTest {
     }
 
     static void strandView(Path project, Path dir) throws Exception {
-        Loader.Result r = Loader.load(project.resolve("examples/panmito_sample.gfa.gz"), null, s -> { });
+        Loader.Result r = Loader.load(project.resolve("examples/toy.gfa"), null, s -> { });
         Pangenome pg = r.pg();
         Session ed = new Session(pg);
         ed.selectHap(3);

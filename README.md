@@ -56,13 +56,13 @@ You need Java 17 or newer. Build the jar with `./build.sh` (only a JDK, no Maven
 
 ```
 java -jar PanOgraphics.jar                                   # start, then File → Open
-java -jar PanOgraphics.jar examples/panmito_sample.gfa.gz    # 78 human mitogenomes with their tree
+java -jar PanOgraphics.jar examples/toy.gfa                    # a made-up graph: 8 haplotypes, 5 variable sites and a deletion
 java -jar PanOgraphics.jar tmfiles/graph.giraffe.gbz         # vgan's 12,852-haplotype graph (≈8 s to open)
 java -jar PanOgraphics.jar circular_tmfiles/graph.giraffe.gbz  # TrailMix's circular database: opens as a wheel
 java -Xmx6g -jar PanOgraphics.jar euka_dir/euka_db.giraffe.gbz  # euka: 335 taxa as separate pieces (≈15 s)
 ```
 
-Only the small sample graph is in this repository. The `tmfiles/` (HaploCart), `circular_tmfiles/` (TrailMix) and
+Only a tiny made-up graph (`examples/toy.gfa`) is in this repository. The `tmfiles/` (HaploCart), `circular_tmfiles/` (TrailMix) and
 `euka_dir/` (euka) databases come with [vgan](https://github.com/grenaud/vgan); see the "Database files" section
 of its README. Unpack them next to the jar to run the commands above and the full tests.
 
